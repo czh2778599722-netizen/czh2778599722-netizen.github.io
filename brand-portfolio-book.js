@@ -2,6 +2,10 @@ import { createMobileAbout } from './brand-mobile-about.js';
 
 const art = '/brand/portfolio-2026/';
 const release = new URL(import.meta.url).search;
+const aboutArt = {
+  original: art + 'about.webp' + release,
+  portrait: art + 'about-portrait.webp' + release,
+};
 const email = 'caozihui2021@163.com';
 const phone = { number: '153-6905-1667', href: 'tel:+8615369051667' };
 const wechatQR = art + 'wechat-qr.png';
@@ -71,11 +75,11 @@ export function createPortfolioBook(React, projects, ProjectViewer, unlockHouseS
             h('a', { className: 'portfolio-book-browse', href: '#collection' }, '查看作品目录', h('span', { 'aria-hidden': true }, '↓')),
           ),
           h('section', { id: 'about', className: 'portfolio-book-page', 'aria-label': '个人简介与工作经历' },
-            h(MobileAbout, { art, email }),
-            h('a', { className: 'portfolio-book-enlarge', href: art + 'about.webp', target: '_blank', rel: 'noopener', 'aria-label': '查看原尺寸的个人简介与工作经历' },
-              h('img', { className: 'portfolio-book-art', src: art + 'about.webp', width: 1920, height: 1080,
+            h(MobileAbout, { art, aboutArt, email }),
+            h('a', { className: 'portfolio-book-enlarge', href: aboutArt.original, target: '_blank', rel: 'noopener', 'aria-label': '查看原尺寸的个人简介与工作经历' },
+              h('img', { className: 'portfolio-book-art', src: aboutArt.original, width: 1920, height: 1080,
                 alt: 'Hi，I am 曹子慧！个人简介、照片与工作经历', loading: 'lazy', decoding: 'async' })),
-            h('p', { className: 'brand-case-title' }, '曹子慧，北京理工大学视觉传达设计本科，具备两年互联网视觉设计经验。在网易有道旗下的有道领世担任视觉设计师，负责咨询销售部与校招业务线。曾在高途教育科技集团担任视觉设计实习生。'),
+            h('p', { className: 'brand-case-title' }, '曹子慧，北京理工大学视觉传达设计本科，具备两年互联网视觉设计经验。在网易有道旗下的有道领世担任视觉设计师，负责咨询销售部与校招业务线的运营活动、品牌落地和 AI 工作流。2024 年 4 月至 9 月在高途教育科技集团担任视觉设计实习生。'),
             contactLink([1031, 165, 264, 64], phone.href, '致电曹子慧，' + phone.number),
             contactLink([1320, 165, 382, 64], 'mailto:' + email, '发送邮件至 ' + email),
           ),
